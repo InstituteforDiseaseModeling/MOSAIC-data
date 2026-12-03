@@ -1,0 +1,17 @@
+3ac61e23191f61660e773cdaa47a155d  build_enso_E.log
+c4ac6272c41c3d0aeda64634cd3c42c7  build_enso_E.R
+7f45e7caaa070cebdc844f7f3b57d3c3  compare_E_vs_D.csv
+d5bc9993eee637b3483a1ec6c1292181  compare_psi_E.log
+a4692cacfe797ecb2e7586d72be39029  compare_psi_E.py
+46b6bd5c4d527736de1544fde074f95e  compile_panel_E.log
+592fc2b93d628c3fa12072683e6d4f78  compile_panel_E.R
+d6434fa8046f2a32fa97bd1636cee6df  enso_daily_oct_dec_2026_published_vs_E.csv
+a1066cc5daf8b3cdbbbad4bd78ddb547  enso_E/enso_weekly.csv
+c2979f25b2434d6d9922c2f50dff1c57  enso_weeks_changed.csv
+4354f23c96b35a58848c88c346ae4e15  nmme_gapfill_anchor_E.log
+2ebfeb00bc04828dd8e47a97d2fe6908  nmme_gapfill_anchor_E.py
+11fdaaf130ac16173d4c35008729bd7b  PROVENANCE.md
+31313a82f1ed9d4f816cbd2f4f2fc5c4  psi_fingerprint.R
+2b4b93f0d030cbb61d5c9308706528ae  run_psi_E.log
+caae1aeaa9f92f560b1f7452fbb29bcd  run_psi_EB.log
+c88f3d8eb9ce53ab34fdc05ddd03ff99  run_psi.R

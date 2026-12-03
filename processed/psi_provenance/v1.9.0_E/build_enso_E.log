@@ -1,0 +1,46 @@
+canonical enso_weekly.csv md5 c13f3e6da2fb2eab021e4b86bfa9fc48 | enso_daily.csv md5 5be55fbed97e7092ccc724019d5f584a 
+ENSO3  aggregation check: weeks 3001, max|reproduced - published| 0.0000, n > 1e-9: 0
+ENSO3  published anchors 3.38 / 4.26 / 3.87 | interpolation reproduces the published days: max|diff| 0.0100
+ENSO3  2026-11-01 anchor 4.26 -> 3.6190 | daily rows re-interpolated 62 | weeks changed 9
+ENSO34 aggregation check: weeks 3001, max|reproduced - published| 0.0000, n > 1e-9: 0
+ENSO34 published anchors 2.72 / 2.94 / 3.80 | interpolation reproduces the published days: max|diff| 0.0100
+ENSO34 2026-11-01 anchor 2.94 -> 3.6651 | daily rows re-interpolated 62 | weeks changed 10
+ENSO4  aggregation check: weeks 3001, max|reproduced - published| 0.0000, n > 1e-9: 0
+ENSO4  published anchors 1.62 / 0.64 / 2.12 | interpolation reproduces the published days: max|diff| 0.0100
+ENSO4  2026-11-01 anchor 0.64 -> 2.1935 | daily rows re-interpolated 62 | weeks changed 10
+lines differing from canonical enso_weekly.csv: 29 of 12005 | weeks changed: 29 
+    variable iso_year iso_week value_published value_E
+      <char>    <int>    <int>           <num>   <num>
+ 1:    ENSO3     2026       40            3.40    3.38
+ 2:    ENSO3     2026       41            3.58    3.43
+ 3:    ENSO3     2026       42            3.78    3.49
+ 4:    ENSO3     2026       43            3.98    3.54
+ 5:    ENSO3     2026       44            4.18    3.60
+ 6:    ENSO3     2026       45            4.21    3.65
+ 7:    ENSO3     2026       46            4.12    3.71
+ 8:    ENSO3     2026       47            4.03    3.77
+ 9:    ENSO3     2026       48            3.94    3.83
+10:   ENSO34     2026       40            2.72    2.74
+11:   ENSO34     2026       41            2.77    2.93
+12:   ENSO34     2026       42            2.82    3.15
+13:   ENSO34     2026       43            2.87    3.36
+14:   ENSO34     2026       44            2.92    3.57
+15:   ENSO34     2026       45            3.05    3.68
+16:   ENSO34     2026       46            3.25    3.71
+17:   ENSO34     2026       47            3.45    3.75
+18:   ENSO34     2026       48            3.65    3.78
+19:   ENSO34     2026       49            3.79    3.80
+20:    ENSO4     2026       40            1.59    1.63
+21:    ENSO4     2026       41            1.40    1.75
+22:    ENSO4     2026       42            1.18    1.88
+23:    ENSO4     2026       43            0.96    2.01
+24:    ENSO4     2026       44            0.74    2.14
+25:    ENSO4     2026       45            0.84    2.18
+26:    ENSO4     2026       46            1.18    2.17
+27:    ENSO4     2026       47            1.53    2.15
+28:    ENSO4     2026       48            1.87    2.13
+29:    ENSO4     2026       49            2.10    2.11
+    variable iso_year iso_week value_published value_E
+      <char>    <int>    <int>           <num>   <num>
+enso_E/enso_weekly.csv md5 a1066cc5daf8b3cdbbbad4bd78ddb547 
+DONE

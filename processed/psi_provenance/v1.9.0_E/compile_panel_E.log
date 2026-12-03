@@ -1,0 +1,122 @@
+MOSAIC (load_all) 1.9.0 sha 73349846c 
+root_directory set to:
+/Users/johngiles/MOSAIC
+Retrieve with getOption('root_directory')
+[1] TRUE
+input: /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/weekly/cholera_surveillance_weekly_combined.csv  md5: 720a8a8d083ac3090f46d063e42c30e3 
+input: /Users/johngiles/MOSAIC/MOSAIC-data/processed/psi_provenance/v1.9.0_E/enso_E/enso_weekly.csv  md5: a1066cc5daf8b3cdbbbad4bd78ddb547 
+input: /Users/johngiles/MOSAIC/MOSAIC-pkg/model/input/param_epidemic_peaks.csv  md5: 8dffbdf4e372730f8b11266974799213 
+Loading climate data...
+Loading ENSO and IOD data...
+Loading combined weekly cholera cases data (WHO+JHU+SUPP)...
+Determining optimal date range...
+  - Using start year: 2000 (from date_start = 2000-01-01)
+  - Latest ENSO data: 2027 (using max date from raw ENSO dataset)
+  - Final date range: 2000-2027
+Filtering datasets to optimal date range and MOSAIC countries...
+  - Filtered to 40 MOSAIC countries: AGO, BDI, BEN, BFA, BWA, CAF, CIV, CMR
+    ... and 32 more countries
+Merging datasets...
+After merge: 58440 observations, columns: iso_code, year, week, date_start, date_stop, month, country, cases, deaths, source
+  - Filtered to ENSO data availability: 57200 observations retained
+Adding enhanced covariates for count-based modeling...
+  - Adding demographic variables...
+  - Adding per-capita rate and candidate response variables...
+  - Adding socioeconomic indicators...
+  - Adding EM-DAT flood occurrence indicators...
+  - Adding EM-DAT cyclone occurrence indicators...
+  - Adding WASH indicators...
+    - Filled 2860 NA values in Piped_Water with mean: 33.95
+    - Filled 2860 NA values in Other_Improved_Water with mean: 34.72
+    - Filled 2860 NA values in Septic_or_Sewer_Sanitation with mean: 10.16
+    - Filled 2860 NA values in Other_Improved_Sanitation with mean: 34.02
+    - Filled 2860 NA values in Unimproved_Water with mean: 20.13
+    - Filled 2860 NA values in Surface_Water with mean: 11.21
+    - Filled 2860 NA values in Unimproved_Sanitation with mean: 25.08
+    - Filled 2860 NA values in Open_Defecation with mean: 30.75
+  - Calculating derived climate indices...
+  - Adding temporal features...
+  - Adding interaction terms...
+  - Adding geographic variables...
+    - Regional classification file not found, creating basic regions based on WHO regions
+Enhanced covariates added. Total columns: 94
+Handling NA values in all covariates...
+  - Handling time series variables...
+  - Handling static/slow-changing variables...
+  - Handled NA values in 3 variables
+    - poverty_ratio: 10348 NAs filled using mean
+    - population_density: 624 NAs filled using mean
+    - GDP: 416 NAs filled using mean
+  - All NA values successfully imputed
+Creating environmental suitability indicator (cases_binary)...
+  - Using epidemic peak-based method (deterministic)
+    * Loading epidemic peaks from est_epidemic_peaks() analysis...
+    * Creating deterministic outbreak-based suitability periods...
+    * Using exact peak_start to peak_stop dates without modifications...
+Loaded epidemic peaks data: 225 peak periods across 35 countries
+Applying epidemic peak-based suitability indicators:
+  - Countries with epidemic peaks: 32 (AGO, BDI, BEN, BFA, CAF, CIV)
+    ... and 26 more
+  - Countries without peaks (remain unsuitable): 8 (BWA, ERI, GAB, GMB, GNQ, MRT)
+    ... and 2 more
+Epidemic peak-based environmental suitability applied:
+  - Total observations: 57200
+  - Peak periods applied: 217
+  - Suitable periods: 830 (1.5%)
+  - Countries with peaks: 32, without peaks: 8
+    * Epidemic peak-based environmental suitability indicator completed!
+Creating enhanced time series covariates...
+  - Forecast mode enabled: 9 month horizon (39 weeks)
+  - Using 43-week lag for epidemic memory variables
+  - Adding rolling window variables...
+  - Calculating standardized anomalies...
+  - Adding climate extremes indicators...
+  - Adding enhanced interaction terms...
+  - Adding time-lagged climate variables...
+    - Added climate/anomaly/ENSO/IOD time-lagged variables (extended grid)
+Enhanced covariates added. Total columns: 284
+Imputing flood probability with binomial GAM...
+Imputing flood probability via enriched binomial GAM...
+  Training rows: 53680 (active fraction: 0.061)
+  Deviance explained: 30.5%
+  Rolling-year CV mean AUC: 0.827 (n=3 folds)
+  Diagnostics written to: /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/figs/flood_imputation
+Imputing cyclone probability with wind/coastal binomial GAM...
+Imputing cyclone probability via wind/coastal binomial GAM...
+  Training rows: 54760 (active fraction: 0.0013, 72 active weeks)
+  Deviance explained: 50.0%
+  Rolling-year CV mean AUC: 0.968 (n=3 folds)
+  Diagnostics written to: /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/figs/cyclone_imputation
+Imputing drought probability with teleconnection binomial GAM...
+Imputing drought probability via teleconnection binomial GAM...
+  Label: 12w-rollmean(spei_approx) <= -0.80 -> 8676 positive / 56760 labeled weeks (15.3%), 38 countries
+  Training rows: 54560 (active fraction: 0.152)
+  Deviance explained: 28.6%
+  Rolling-year CV mean AUC: 0.843 (n=3 folds)
+  Diagnostics written to: /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/figs/drought_imputation
+  - Forecast mode validated: dataset ready for 9-month forecasting
+=== DATASET SUMMARY ===
+Countries: 40 (AGO, BDI, BEN, BFA, BWA, CAF, CIV, CMR ... and 32 more)
+Covariate period: 2000-01-06 to 2027-07-01 (27.5 years)
+Observed case period: 2000-01-06 to 2026-11-19 (26.9 years)
+Observations: 57,200 total
+Cases: 3,642,919 total cases, 92,126.05 deaths
+Case weeks: 23,850 (41.7% of observations)
+Covariates: 292 total
+  - Temporal: 11
+  - Climate: 194
+  - Demographics/Health: 7
+  - WASH: 8
+  - ENSO: 4
+  - Interactions: 18
+  - Time lags: 159
+  - Geographic: 4
+Variables with >10% missing data: 14
+MODE: Forecast (9-month horizon)
+LAGS: Time-lagged climate variables included (1-36 week lags)
+=======================
+Processed suitability data saved here: /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/weekly/cholera_country_weekly_suitability_data.csv
+ELAPSED_MIN 2.8 
+PANEL /Users/johngiles/MOSAIC/MOSAIC-pkg/claude/v190_rebuild/psi/panel_E/weekly/cholera_country_weekly_suitability_data.csv  md5: 481acfd1827cff84722f99ff14f6babe  bytes: 229366997 
+rows 57200 cols 300 | last observed cases week: 2026-11-19 
+DONE
