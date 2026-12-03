@@ -1,0 +1,59 @@
+MOSAIC 1.8.0 RemoteSha from /home/jgiles/R/library-k4/MOSAIC 
+R_LIBS = /home/jgiles/R/library-k4  MOSAIC_PSI_CORE_BUDGET = 85 
+root_directory set to:
+~/MOSAIC
+Retrieve with getOption('root_directory')
+run EB  source panel: /home/jgiles/psi_v190/panel_E/cholera_country_weekly_suitability_data.csv  md5: 481acfd1827cff84722f99ff14f6babe  seed_base: 121 
+Auto-detected fit_date_stop (cutoff; last week with cases + complete ENSO): 2026-11-19
+Auto-detected pred_date_stop: 2027-07-01
+lstm_v2: fit_date_start=2015-01-01  cutoff(fit_date_stop)=2026-11-19
+lstm_v2: prediction window 2018-01-01 -> 2027-07-01
+lstm_v2: feature_set='v7.3' (38 candidates), region_map='snf_k5', n_seeds=10
+Loading source CSV: /home/jgiles/psi_v190/panel_E/cholera_country_weekly_suitability_data.csv
+  all_mosaic pool resolved to 40 countries
+  confidence_weight: 13597 rows < 1.0 (WILL be applied)
+  Using response_var='target_D_rate_per_country_floored' (pre-computed [0,1] target)
+  region_map: 40 countries mapped to 5 zones
+  [rolling_cv] 12 RW steps (gap=4w, step=1mo, test=5mo, subsample=6)
+    first: train_end=2020-12-10 test=[2021-01-07, 2021-06-06]
+    last : train_end=2026-06-10 test=[2026-07-08, 2026-11-18]
+  [ensemble] parallel seed fitting: 10 PSOCK worker(s), 8 TF intra-op threads each
+2026-12-03 13:36:34.067273: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.118940: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.202408: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.284934: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.305626: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.349712: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.491126: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.592938: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:34.778278: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 13:36:35.062466: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+  seed 121 ok: val_loss=0.5258 val_metric=0.0870 epochs=3
+  seed 132 ok: val_loss=0.5144 val_metric=0.0934 epochs=4
+  seed 143 ok: val_loss=0.5188 val_metric=0.0901 epochs=5
+  seed 154 ok: val_loss=0.5040 val_metric=0.0857 epochs=4
+  seed 165 ok: val_loss=0.5041 val_metric=0.0898 epochs=5
+  seed 176 ok: val_loss=0.5311 val_metric=0.0875 epochs=5
+  seed 187 ok: val_loss=0.5236 val_metric=0.0883 epochs=10
+  seed 198 ok: val_loss=0.5070 val_metric=0.0850 epochs=8
+  seed 209 ok: val_loss=0.5236 val_metric=0.0918 epochs=4
+  seed 220 ok: val_loss=0.5267 val_metric=0.0887 epochs=4
+Applied per-country logit-scale bias correction -> psi.
+Dropped 0 trailing carry-forward-filled daily prediction rows (kept 138760 across 40 locations).
+Predictions saved to: /home/jgiles/psi_v190/EB/out/pred_psi_suitability_week.csv
+Predictions saved to: /home/jgiles/psi_v190/EB/out/pred_psi_suitability_day.csv
+Observed data and metadata saved to: /home/jgiles/psi_v190/EB/out/data_psi_suitability.csv
+2026-12-03 13:58:58.616905: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Model configuration saved to: /home/jgiles/psi_v190/EB/out/psi_suitability_config.json
+Warning messages:
+1: calibrate_psi_predictions: 11 country/countries had < 8 outbreak (non-zero observed) week(s) within the training window, no/low logit-pred variance, or a rank-deficient fit; used identity correction for those. 
+2: calibrate_psi_predictions: 5 country/countries had their affine correction guarded (slope or offset clamped, or an inflated amplitude shrunk toward identity). 
+3: calibrate_psi_predictions: 3 country/countries (CAF, ERI, UGA) had a clamped outbreak-week slope below amp_range[1] = 0.5, which would shrink psi's logit-scale amplitude below that fraction of the model's; fit not applied (identity) for those. 
+4: check_psi_amplitude: 5 country/countries have distorted psi amplitude (collapsed or inflated): BEN (inflated, amp_ratio=2.01); BFA (collapsed, amp_ratio=1.00); GIN (collapsed, amp_ratio=1.00); NER (inflated, amp_ratio=2.01); SEN (collapsed, amp_ratio=1.00). Inspect the bias correction (see calibrate_psi_predictions diagnostics). 
+ELAPSED_MIN 24.3 
+Warning messages:
+1: calibrate_psi_predictions: 11 country/countries had < 8 outbreak (non-zero observed) week(s) within the training window, no/low logit-pred variance, or a rank-deficient fit; used identity correction for those.
+2: calibrate_psi_predictions: 5 country/countries had their affine correction guarded (slope or offset clamped, or an inflated amplitude shrunk toward identity).
+3: calibrate_psi_predictions: 3 country/countries (CAF, ERI, UGA) had a clamped outbreak-week slope below amp_range[1] = 0.5, which would shrink psi's logit-scale amplitude below that fraction of the model's; fit not applied (identity) for those.
+4: check_psi_amplitude: 5 country/countries have distorted psi amplitude (collapsed or inflated): BEN (inflated, amp_ratio=2.01); BFA (collapsed, amp_ratio=1.00); GIN (collapsed, amp_ratio=1.00); NER (inflated, amp_ratio=2.01); SEN (collapsed, amp_ratio=1.00). Inspect the bias correction (see calibrate_psi_predictions diagnostics).
+DONE

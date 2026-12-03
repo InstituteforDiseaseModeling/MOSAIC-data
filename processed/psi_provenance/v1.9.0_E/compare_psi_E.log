@@ -1,0 +1,5 @@
+E_vs_EB: median r 0.945  median mean|diff| 0.026
+E_vs_D: median r 0.901  median mean|diff| 0.026
+E_vs_D_to_2026_09: median r 0.959  median mean|diff| 0.023
+E_vs_D_2026_10_on: median r 0.626  median mean|diff| 0.032
+beyond 2x noise floor: BFA, GMB, GNB, SEN
